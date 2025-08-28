@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Guia de Usuário - Pub/Sub</title>
+  <!-- Importa o CSS externo -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Menu lateral -->
+  <nav>
+    <ul>
+      <li><a href="#oque">O que são mensagens pub/sub?</a></li>
+      <li><a href="#funcionam">Como funcionam as mensagens pub/sub?</a></li>
+      <li><a href="#recursos">Quais são os recursos de um sistema de mensagens pub/sub?</a></li>
+      <li><a href="#beneficios">Quais são os benefícios das mensagens pub/sub?</a></li>
+      <li><a href="#casos">Quais são os casos de uso de mensagens pub/sub?</a></li>
+    </ul>
+  </nav>
+
+  <!-- Conteúdo -->
+  <main>
+    <section id="oque">
+      <h2>O que são mensagens pub/sub?</h2>
+     <p>As mensagens de publicação/assinatura, ou mensagens pub/sub, são um modelo de comunicação assíncrona que facilita para os desenvolvedores a criação de aplicações altamente funcionais e arquitetonicamente complexas na nuvem. Na arquitetura de nuvem moderna, as aplicações são desacopladas em blocos de construção menores e independentes chamados de serviços. As mensagens pub/sub fornecem notificações instantâneas de eventos para esses sistemas distribuídos. Elas oferecem suporte a comunicação escalável e confiável entre módulos de software independentes.</p>
+    </section>
+
+    <section id="funcionam">
+      <h2>Como funcionam as mensagens pub/sub?</h2>
+      <p>O sistema de publicação/assinatura (pub/sub) tem quatro componentes principais.</p>
+      <p>O sistema pub/sub funciona com publicadores, tópicos, assinantes e mensagens...</p>
+      <h4>Mensagens</h4>
+      <p>Mensagens são dados de comunicação enviados do remetente ao destinatário. Os tipos de dados de mensagens podem ser qualquer coisa, desde strings de caracteres a objetos complexos representando texto, vídeo, dados de sensores, áudio ou outro conteúdo digital.
+      </p>
+      <h4>Tópicos</h4>
+      <p>Cada mensagem tem um tópico associado. Esse tópico funciona como um canal intermediário entre emissores e receptores. Ele mantém uma lista de destinatários interessados em mensagens sobre esse tópico.</p>
+      <h4>Assinantes</h4>
+      <p>Um assinante é o destinatário da mensagem. Os assinantes precisam se registrar (ou assinar) em tópicos de interesse. Eles podem executar funções diferentes ou fazer algo diferente com a mensagem em paralelo.</p>
+      <h4>Publicador</h4>
+      <p>O publicador é o componente que envia mensagens. Ele cria mensagens sobre um tópico e as envia apenas uma vez a todos os assinantes desse tópico. Essa interação entre o editor e os assinantes é uma relação de um para muitos. O editor não precisa saber quem está usando as informações que está transmitindo, e os assinantes não precisam saber de onde vem a mensagem.</p>
+    <img src="imagens/publicador.png" alt="publicador">
+    
+    </section>
+
+    <section id="recursos">
+      <h2>Quais são os recursos de um sistema de mensagens pub/sub?</h2>
+     <p>As aplicações desenvolvidas com um padrão de publicação-assinatura (pub/sub) têm uma lógica separada de aplicação e comunicação. A infraestrutura das mensagens dissocia a entrega de mensagens entre publicadores e assinantes e transmite para diferentes assinantes de maneira assíncrona.
+
+        O sistema de comunicação pub/sub tem os seguintes recursos principais.</p>
+        <h2>Entrega por push</h2>
+        <p>
+            As mensagens pub/sub enviam instantaneamente notificações assíncronas de eventos quando as mensagens são publicadas no tópico da mensagem. Os assinantes são notificados quando uma mensagem está disponível.</p>
+        <h4>Vários protocolos de entrega</h4>
+        <p>Tópicos se conectam a vários tipos de endpoints, como filas de mensagens, funções sem servidor, servidores HTTP e endereços de e-mail.</p>
+        <h4>Fanout</h4>
+        <p>Esse cenário acontece quando uma mensagem é enviada para um tópico e depois replicada e enviada para vários endpoints. O fanout fornece notificações de eventos assíncronas, que, por sua vez, permitem o processamento paralelo.</p>
+        <h4>Filtragem</h4>
+        <p>O recurso de filtragem permite que o assinante crie uma política de filtragem de mensagens. Portanto, eles receberão apenas as notificações nas quais estão interessados, em vez de receberem todas as mensagens postadas no tópico.</p>
+        <h4>Multiplexação</h4>
+        <p>Em alguns casos, publicadores também podem ser assinantes. Você pode multiplexar fluxos de mensagens e criar sistemas que se conectam de maneira internamente consistente.</p>
+    </section>
+
+    <section id="beneficios">
+      <h2>Quais são os benefícios das mensagens pub/sub?</h2>
+      <p>O modelo de publicação/assinatura (pub/sub) permite uma arquitetura orientada por eventos, que é necessária em várias aplicações modernas. Você pode usar eventos para acionar e se comunicar entre serviços desacoplados. Um evento é uma mudança de estado ou uma atualização, como um item sendo colocado em um carrinho de compras.
+
+        As mensagens pub/sub oferecem vantagens significativas para desenvolvedores que criam aplicações que dependem de eventos em tempo real. Descrevemos algumas das vantagens abaixo.</p>
+      <h4>Eliminar sondagem</h4>
+        <p>Os tópicos de mensagens permitem a entrega instantânea baseada em push, eliminando a necessidade de os consumidores de mensagens verificarem ou pesquisarem periodicamente novas informações e atualizações. Isso promove um tempo de resposta mais rápido e reduz a latência de entrega, o que pode ser particularmente problemático em sistemas em que atrasos são intoleráveis.</p>
+      
+      <h4>Segmentação dinâmica</h4>
+        <p>O padrão pub/sub torna a descoberta de serviços mais fácil, mais natural e menos propensa a erros. Em vez de manter uma lista de colegas para que uma aplicação possa enviar mensagens, um editor simplesmente publicará mensagens em um tópico. Em seguida, qualquer parte interessada assinará seu endpoint no tópico e começará a receber essas mensagens. Vários assinantes podem mudar, atualizar ou desaparecer, e o sistema se ajusta dinamicamente.
+
+        </p>
+     
+      <h4>Desacoplar e escalar de maneira independente</h4>
+      <p>O pub/sub torna o software mais flexível. Editores e assinantes são separados e trabalham de forma independente uns dos outros, o que permite desenvolvê-los e escalá-los de maneira independente. Você pode optar por lidar com os pedidos de uma forma neste mês e depois de outra no mês seguinte. Adicionar ou alterar a funcionalidade não causará efeitos em cascata em todo o sistema, porque o pub/sub permite que você flexibilize a forma como tudo funciona em conjunto.</p>
+
+      <h4>Simplificar a comunicação</h4>
+        <p>O código para comunicação e integração é um dos mais difíceis de escrever. O modelo de publicação/assinatura reduz a complexidade ao remover todas as conexões ponto a ponto com uma única conexão com um tópico de mensagem. O tópico gerenciará assinaturas para decidir quais mensagens devem ser entregues em quais endpoints. Menos retornos de chamada resultam em um acoplamento mais fraco, além de um código mais fácil de manter e estender.</p>
+      
+      <h4>Durabilidade</h4>
+      <p>Os serviços de mensagens pub/sub geralmente oferecem durabilidade muito alta e entrega pelo menos uma vez, armazenando cópias da mesma mensagem em vários servidores.</p>
+      <h4>Segurança</h4>
+      <p>Os tópicos de mensagens autenticam as aplicações que tentam publicar conteúdo e permitem que você use endpoints criptografados para proteger mensagens em trânsito pela rede.</p>
+    </section>
+
+    <section id="casos">
+      <h2>Quais são os casos de uso de mensagens pub/sub?</h2>
+      <p>Descrevemos abaixo alguns casos de uso populares do sistema de mensagens de publicação/assinatura (pub/sub).</p>
+      <h4>Executar processamento assíncrono paralelo</h4>
+      <p>Eventos publicados em um tópico de mensagem podem fazer com que vários funcionários realizem tarefas necessárias, mas não relacionadas, simultaneamente.</p>
+      <h4>Entregar alertas de aplicações e sistemas</h4>
+      <p>Entregue instantaneamente atualizações críticas e notificações assíncronas de eventos aos componentes afetados da aplicação e aos seus usuários.</p>
+      <h4>Gerenciar fluxos de trabalho assíncronos</h4>
+      <p>Retransmita eventos entre aplicações, mova dados entre armazenamentos de dados, atualize caches distribuídos ou atualize registros em sistemas corporativos.</p>
+      <h4>Equilibrar workloads</h4>
+      <p>Agrupe tarefas para processamento em massa ou divida uma tarefa maior em várias tarefas menores e use o enfileiramento de mensagens para dividir o trabalho entre vários trabalhadores.</p>
+      <h4>Log para vários sistemas</h4>
+      <p>Registre eventos para analisar posteriormente, capture logs para operações e segurança ou arquive para atender a requisitos de backup ou conformidade.</p>
+      <h4>Usar o fanout para replicação</h4>
+      <p>Replique dados entre ambientes de produção e desenvolvimento ou desenvolva e teste com dados em tempo real.</p>
+      <h4>Coordenar aplicações sem servidor</h4>
+      <p>Faça o fanout de notificações de eventos assíncronas para funções distribuídas e filas de mensagens a fim de coordenar os componentes da sua aplicação sem servidor.</p>
+      <h4>Transmitir dados de IoT</h4>
+      <p>O padrão pub/sub é uma forma muito poderosa de interação entre dispositivos da Internet das Coisas (IoT). Os dispositivos podem transmitir dados facilmente para sistemas de backend ou entre si.</p>
+
+    </section>
+  </main>
+</body>
+</html>
